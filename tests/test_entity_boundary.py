@@ -87,6 +87,8 @@ def test_factory_storage_record_has_no_bind_fields(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    copy_crm_network_manifest(tmp_path)
+    monkeypatch.setenv("MYCELIUM_NETWORK_ROOT", str(tmp_path))
     reg_path = tmp_path / "reg.json"
     specialists_dir = tmp_path / "specialists"
     data_dir = tmp_path / "agent_data"
@@ -182,7 +184,12 @@ def test_build_context_resolves_bind_from_registry_by_id(
     assert ctx["bind"] == {"name": "Paul Murphy", "employer": "Acme Corp"}
 
 
-def test_strip_bind_fields_ignores_legacy_keys() -> None:
+def test_strip_bind_fields_ignores_legacy_keys(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    copy_crm_network_manifest(tmp_path)
+    monkeypatch.setenv("MYCELIUM_NETWORK_ROOT", str(tmp_path))
     stripped = strip_bind_fields(
         {
             "name": "Legacy",

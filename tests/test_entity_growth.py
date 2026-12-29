@@ -16,7 +16,7 @@ from agents.attribute_write import bind_provisional
 from agents.entity_growth import parse_research_fields_updated
 from agents.entity_registry import get_entity_registry, reset_entity_registry
 from graphs.core import reset_core_graph
-from network_helpers import import_seed_for_test
+from network_helpers import copy_crm_network_manifest, import_seed_for_test
 from registry_helpers import resolve_and_deliver, step1_resolve, step2_deliver
 from storage.core import CoreStorage, get_storage, reset_storage
 from tools.research import ResearchRunResult
@@ -141,6 +141,12 @@ def test_attribution_uses_researched_fields_without_audit(
     from agents.entity_growth import apply_registry_research_attribution
     from agents.entity_registry import get_entity_registry, reset_entity_registry
 
+    copy_crm_network_manifest(tmp_path)
+    monkeypatch.setenv("MYCELIUM_NETWORK_ROOT", str(tmp_path))
+    categories_path = tmp_path / "categories.json"
+    shutil.copy(SAMPLE_CATEGORIES, categories_path)
+    monkeypatch.setenv("MYCELIUM_CATEGORIES_PATH", str(categories_path))
+    reset_category_tree()
     entities_path = tmp_path / "entities.json"
     monkeypatch.setenv("MYCELIUM_ENTITIES_PATH", str(entities_path))
     reset_entity_registry()
