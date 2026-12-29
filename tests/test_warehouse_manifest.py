@@ -70,7 +70,7 @@ def test_load_warehouse_domains_config_baseball_pack() -> None:
     config = load_warehouse_domains_config("baseball")
     assert config is not None
     domains = config["domains"]
-    assert set(domains) == {"batting", "bio", "pitching", "team_season"}
+    assert set(domains) == {"batting", "bio", "fielding", "pitching", "team_season"}
     assert domains["batting"]["specialist"] == "batting_specialist"
     assert domains["batting"]["tables"] == ["Batting"]
 
@@ -109,7 +109,7 @@ def test_manifest_written_on_baseball_refresh(
 
     domains = manifest["domains"]
     assert domains["batting"]["specialist"] == "batting_specialist"
-    assert domains["bio"]["tables"] == ["People"]
+    assert domains["bio"]["tables"] == ["People", "HallOfFame"]
 
     tables = manifest["tables"]
     assert "Batting" in tables
