@@ -87,6 +87,8 @@ def test_factory_storage_record_has_no_bind_fields(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    copy_crm_network_manifest(tmp_path)
+    monkeypatch.setenv("MYCELIUM_NETWORK_ROOT", str(tmp_path))
     reg_path = tmp_path / "reg.json"
     specialists_dir = tmp_path / "specialists"
     data_dir = tmp_path / "agent_data"
