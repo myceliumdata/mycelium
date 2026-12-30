@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Fail if any *.py file in the repository exceeds a line limit (default 1000)."""
+
+from __future__ import annotations
+
+import argparse
+import os
+import sys
+from pathlib import Path
+
+SKIP_DIRS = {".venv", "node_modules", ".git", "__pycache__"}
+
+
+def _warn_unreadable(err: OSError) -> None:
+    print(
+        f"warning: cannot read directory {err.filename!r}: {err.strerror}",
+        file=sys.stderr,
+    )
+
+
+def count_lines(path: str) -> int:
+    with open(path, "rb") as fh:
+        return sum(1 for _ in fh)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--max-lines",
+        type=int,
+        default=1000,
+        help="maximum allowed lines per *.py file (default: 1000)",
+    )
+    args = parser.parse_args()
+
+    root = Path(__file__).resolve().parent.parent
+    counts: list[tuple[int, str]] = []
+
+    for dirpath, dirnames, filenames in os.walk(root, onerror=_warn_unreadable):
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+        for name in filenames:
+            if not name.endswith(".py"):
+                continue
+            full = os.path.join(dirpath, name)
+            try:
+                n = count_lines(full)
+            except OSError as exc:
+                print(f"warning: cannot read file {full!r}: {exc.strerror}", file=sys.stderr)
+                continue
+            counts.append((n, os.path.relpath(full, root)))
+
+    if not counts:
+        print("No *.py files found.")
+        return 0
+
+    largest_n, largest_path = max(counts)
+    print(f"Largest file: {largest_path} ({largest_n} lines; limit {args.max_lines})")
+
+    over = sorted((c for c in counts if c[0] > args.max_lines), reverse=True)
+    for n, path in over:
+        print(f"ERROR: {path} has {n} lines (limit {args.max_lines})", file=sys.stderr)
+    return 1 if over else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

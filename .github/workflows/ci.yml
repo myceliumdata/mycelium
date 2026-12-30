@@ -37,5 +37,8 @@ jobs:
       - name: Ruff
         run: uv run ruff check src tests bin/
 
-      - name: Smoke tests
-        run: uv run pytest -m smoke -q
+      - name: Full test suite
+        run: uv run pytest -m "not live_gate" --cov=src --cov-report=term-missing -q
+
+      - name: Line limit
+        run: python3 bin/check-line-limit
