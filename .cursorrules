@@ -17,7 +17,7 @@ Additional prompts live under `prompts/`:
 
 - LangGraph (Python): explicit graphs, nodes, edges; Postgres checkpointer for state
 - Python 3.12+, Pydantic, full type hints; no god-agents
-- Layout: `src/agents/`, `src/graphs/`, `src/tools/`, `src/models/`, `src/persistence/`, `tests/`
+- Layout: `src/agents/`, `src/graphs/`, `src/tools/`, `src/models/`, `tests/`
 - LangSmith tracing; small reviewable diffs; clean architecture over hacks
 
 ## Workflow
