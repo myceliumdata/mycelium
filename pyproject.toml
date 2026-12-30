@@ -32,6 +32,7 @@ dependencies = [
 dev = [
     "pytest>=8.0.0",
     "pytest-asyncio",
+    "pytest-cov",
     "ruff>=0.6.0",
     "mypy>=1.11.0",
     "black>=24.0.0",
@@ -56,6 +57,7 @@ where = ["src"]
 dev = [
     "pytest>=8.0.0",
     "pytest-asyncio",
+    "pytest-cov",
     "ruff>=0.6.0",
     "mypy>=1.11.0",
     "black>=24.0.0",
