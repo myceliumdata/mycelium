@@ -120,7 +120,7 @@ Negotiation and settlement are separate layers. MCP `query_entity` handles price
 
 Bypass env vars for tests/demos: `MYCELIUM_AUTO_ACCEPT_QUOTES` (skip metering), `MYCELIUM_AUTO_SETTLE_QUOTES` (skip payment when metering on). CRM example keeps both disabled.
 
-Future real x402 settlement may read `MYCELIUM_X402_FACILITATOR_URL` for facilitator HTTP; the Slice 11 stub provider ignores it (CI uses `x402:test:` proofs only).
+Future real x402 settlement may read `MYCELIUM_X402_FACILITATOR_URL` for facilitator HTTP; the Slice 11 stub provider ignores it (CI uses `x402:test:` proofs only). x402 settlement is stub-only today: `X402StubPaymentProvider` (`src/network/payment.py`) accepts only `x402:test:` proofs, and real facilitator integration is future work.
 
 - **build_context** (`src/agents/context.py`) — union of registry identity + all specialist storage for the matched `id`(s).
 - **invoke_specialists** — each required specialist receives full `context`, `current_id`, and `target_fields` (owned attributes only).
