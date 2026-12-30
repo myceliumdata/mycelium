@@ -328,6 +328,12 @@ def _mask_top_level_field(
         return data
     value = doc[field]
     assert isinstance(value, str), f"{rel}: {field!r} must be a string, got {type(value)}"
+    try:
+        datetime.fromisoformat(value[:-1] + "+00:00" if value.endswith("Z") else value)
+    except ValueError as exc:
+        raise AssertionError(
+            f"{rel}: {field!r} is not an ISO-8601 timestamp ({value!r}); refusing to mask",
+        ) from exc
     old = f'\n  "{field}": {json.dumps(value)}'.encode()
     new = f'\n  "{field}": {json.dumps(MASK)}'.encode()
     assert data.count(old) == 1, f"{rel}: expected exactly one top-level {field!r} line"
@@ -371,6 +377,9 @@ def test_ontology_scaffold_golden(
     for rel, data in snapshot.items():
         assert str(tmp_path).encode() not in data, f"{rel}: contains machine-specific path"
 
+    assert TREE_NAME not in snapshot, (
+        f"scaffolder emitted a real {TREE_NAME!r}; it would collide with the synthetic listing"
+    )
     tree = ("\n".join(sorted(snapshot)) + "\n").encode()
     rendered = dict(snapshot)
     rendered[TREE_NAME] = tree
