@@ -1,0 +1,13 @@
+agent_registry.json
+agents/location/storage.json
+agents/location/storage_strategy.json
+agents/maintenance/storage.json
+agents/maintenance/storage_strategy.json
+agents/telemetry/storage.json
+agents/telemetry/storage_strategy.json
+categories.json
+guide.md
+network.json
+specialists/location_specialist.py
+specialists/maintenance_specialist.py
+specialists/telemetry_specialist.py

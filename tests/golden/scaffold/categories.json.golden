@@ -1,0 +1,51 @@
+{
+  "version": "1.0",
+  "last_updated": "2026-01-02T03:04:05Z",
+  "model_used": "golden-fixture",
+  "ontology_pack": null,
+  "categories": {
+    "telemetry": {
+      "description": "Sensor readings",
+      "assigned_agent": "telemetry_specialist",
+      "examples": [
+        "signal_strength",
+        "battery_level"
+      ]
+    },
+    "maintenance": {
+      "description": "Service history",
+      "assigned_agent": "maintenance_specialist",
+      "examples": [
+        "last_service"
+      ]
+    },
+    "location": {
+      "description": "Where the device is installed",
+      "assigned_agent": "location_specialist",
+      "examples": []
+    },
+    "professional": {
+      "description": "Professional attributes including current employer",
+      "assigned_agent": "professional_specialist",
+      "examples": [
+        "team",
+        "employer"
+      ]
+    },
+    "demographic": {
+      "description": "Demographic attributes including display name",
+      "assigned_agent": "demographic_specialist",
+      "examples": [
+        "name"
+      ]
+    }
+  },
+  "attribute_map": {
+    "signal_strength": "telemetry",
+    "battery_level": "telemetry",
+    "last_service": "maintenance",
+    "employer": "professional",
+    "name": "demographic",
+    "team": "professional"
+  }
+}

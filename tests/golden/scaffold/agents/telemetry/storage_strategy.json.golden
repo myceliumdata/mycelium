@@ -1,0 +1,16 @@
+{
+  "strategy": "versioned_provenance_v1",
+  "version": "2.1",
+  "bind_field_ownership": "taxonomy",
+  "stored_fields": "extended_attributes_and_mvr_bind_fields",
+  "notes": "Extended attributes and MVR bind fields (name, employer, etc.) use versioned_provenance_v1 (versions[] per field) in taxonomy-owned specialist storage. Entity row caches current values. Flat v1 field blobs are invalid \u2014 refresh the network to reset.",
+  "last_migrated": null,
+  "upgrade_path": {
+    "versioned_provenance_v1": {
+      "description": "Append-only versions[] per extended attribute with actor and sources.",
+      "next_candidates": [
+        "minisql_v1"
+      ]
+    }
+  }
+}

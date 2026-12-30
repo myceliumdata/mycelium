@@ -1,0 +1,9 @@
+# Golden Net
+
+## About this network (draft — edit freely)
+
+Track widget telemetry
+
+## Usage
+
+Edit this file freely. Visiting agents read it via MCP `describe_network`.
