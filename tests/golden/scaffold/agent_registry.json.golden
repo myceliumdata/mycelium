@@ -1,0 +1,39 @@
+{
+  "version": "1.0",
+  "last_updated": "<MASKED:wall-clock>",
+  "agents": {
+    "telemetry_specialist": {
+      "name": "telemetry_specialist",
+      "category": "telemetry",
+      "description": "Sensor readings",
+      "module_path": "agents.specialists.telemetry_specialist",
+      "entrypoint": "telemetry_specialist",
+      "storage_path": "agents/telemetry/storage.json",
+      "strategy_path": "agents/telemetry/storage_strategy.json",
+      "is_generated": true,
+      "created_at": "2026-01-02T03:04:05+00:00"
+    },
+    "maintenance_specialist": {
+      "name": "maintenance_specialist",
+      "category": "maintenance",
+      "description": "Service history",
+      "module_path": "agents.specialists.maintenance_specialist",
+      "entrypoint": "maintenance_specialist",
+      "storage_path": "agents/maintenance/storage.json",
+      "strategy_path": "agents/maintenance/storage_strategy.json",
+      "is_generated": true,
+      "created_at": "2026-01-02T03:04:05+00:00"
+    },
+    "location_specialist": {
+      "name": "location_specialist",
+      "category": "location",
+      "description": "Where the device is installed",
+      "module_path": "agents.specialists.location_specialist",
+      "entrypoint": "location_specialist",
+      "storage_path": "agents/location/storage.json",
+      "strategy_path": "agents/location/storage_strategy.json",
+      "is_generated": true,
+      "created_at": "2026-01-02T03:04:05+00:00"
+    }
+  }
+}

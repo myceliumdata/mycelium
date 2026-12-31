@@ -1,0 +1,45 @@
+{
+  "name": "golden_net",
+  "display_name": "Golden Net",
+  "description": "Track widget telemetry",
+  "created_at": "<MASKED:wall-clock>",
+  "creation_prompt": "Track widget telemetry",
+  "ontology_model": "golden-fixture",
+  "bootstrap": {
+    "module": "network.bootstrap.handlers.default_seed",
+    "handler": "DefaultSeedHandler"
+  },
+  "mvr": {
+    "default_record_type": "person",
+    "record_types": {
+      "person": {
+        "bind_fields": [
+          "name",
+          "employer"
+        ],
+        "new_records": "query_allowed",
+        "description": "Illustrative person record type: display name plus current employer before bind and research."
+      }
+    }
+  },
+  "metering": {
+    "enabled": false,
+    "description": "When enabled: EntityQuery.provenance requests query_provenance meter; default_funding_model marginal; full_duplicate charges production on cache hits.",
+    "default_funding_model": "marginal",
+    "meter_first_delivery": true,
+    "quote_provider": "builtin",
+    "principal": {
+      "marginal_optional": true,
+      "required_for_funding_models": [
+        "sponsor_public",
+        "pool"
+      ]
+    },
+    "payment": {
+      "enabled": false,
+      "provider": "mock",
+      "require_paid_before_accept": true,
+      "description": "When enabled with metering: quote_required \u2192 pay_quote MCP \u2192 query_entity+quote_id. Settlement is separate from MCP quote negotiation."
+    }
+  }
+}
