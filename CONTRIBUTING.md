@@ -18,7 +18,7 @@ Requirements: Python 3.12+, [uv](https://docs.astral.sh/uv/), and Node.js 22
 uv sync --locked --all-extras
 
 # Admin UI dependencies
-cd admin-ui && npm ci
+(cd admin-ui && npm ci)
 ```
 
 `--locked` fails if `uv.lock` is out of date with `pyproject.toml`. If you
@@ -40,10 +40,10 @@ uv run ruff check src tests bin/
 python3 bin/check-line-limit
 
 # Admin UI unit tests (vitest)
-cd admin-ui && npm test
+(cd admin-ui && npm test)
 ```
 
-CI additionally builds the admin UI (`cd admin-ui && npm run build`) and
+CI additionally builds the admin UI (`(cd admin-ui && npm run build)`) and
 reports test coverage, which is informational only. `bin/ci-local` runs the
 local equivalent of the CI pipeline.
 
@@ -60,7 +60,9 @@ same pull request.
    pull request template (summary, what changed, how it was verified, and
    anything deliberately left out).
 5. Make sure CI is green. The `lint-and-smoke` check is required by branch
-   protection, so a pull request cannot be merged until it passes.
+   protection, so a pull request cannot normally be merged until it passes
+   (repository administrators can bypass branch protection when they choose
+   to).
 
 Please report bugs and propose features using the issue templates. For
 security vulnerabilities, do not open a public issue; follow

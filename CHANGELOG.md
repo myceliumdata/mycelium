@@ -56,12 +56,16 @@ moving real funds.
 
 **CI gates (PR #3).** The CI workflow previously ran only a subset of tests
 marked `smoke`. It now runs the full suite, excluding tests marked
-`live_gate` (which need live network and credentials), and that run is the
-gate: a failing test anywhere in the suite blocks the merge. Coverage is
+`live_gate` (which need live network and credentials), and a failing test
+anywhere in that suite fails the job. The job (`lint-and-smoke`) was
+subsequently made a required merge check through branch protection — a
+repository settings change, not part of the pull request. Coverage is
 collected with `pytest-cov` and printed in the job log, but it is
 report-only — there is no coverage threshold, so a drop in coverage will not
-fail the build. A new `bin/check-line-limit` step fails the build when any
-`*.py` file exceeds 1,000 lines; the largest file at the time,
+fail the build. A new `bin/check-line-limit` step fails the build when a
+scanned `*.py` file exceeds 1,000 lines (the script walks the repository
+outside the excluded `.venv`, `node_modules`, `.git` and `__pycache__`
+directories); the largest file at the time,
 `src/network/introspection.py`, was 975 lines. **Upgrade note:** contributors
 who add code to files close to the limit should split modules rather than
 raise the threshold, and can run `python3 bin/check-line-limit` locally
@@ -71,8 +75,12 @@ before pushing.
 protect the outputs of the code generators: the specialist template (with
 and without examples) and the ontology scaffolding (network manifest,
 categories, agent registry, per-agent storage files, generated specialists
-and guide). Any change to generator output now shows up as a test failure
-with a diff against the checked-in files under `tests/golden/`. A
+and guide). A change to those outputs now shows up as a test failure with a
+diff against the checked-in files under `tests/golden/`. Coverage is limited
+to the specialist template renders (with and without examples) and one
+unseeded ontology scaffold; other generation paths (seeded scaffolding, the
+LLM derive path and LLM refinement) are not covered, and a small number of
+timestamp fields are masked during comparison. A
 `.gitattributes` entry pins the golden files' bytes on checkout so line-ending
 conversion cannot cause spurious failures, and the golden helpers were
 hardened against comparison edge cases. **Upgrade note:** when you change a
@@ -93,11 +101,15 @@ domains (batting, bio, fielding, pitching, team_season) and bio tables
 (`People`, `HallOfFame`), so those tests pass on the current pack instead of
 failing on expectations from an earlier design.
 
-Three entity tests relied on network-root state leaked by earlier tests and
-failed when run alone or on a clean checkout with "No network configured".
-They now point `MYCELIUM_NETWORK_ROOT` at a temporary directory containing
-the CRM network manifest, so each passes in isolation as well as in the full
-suite. The changes are test-side only.
+Three entity tests depended on network-root state leaked by earlier tests.
+Two of them failed on a clean checkout with "No network configured"; the
+third carried the same defect but had only been passing because an earlier
+test leaked state into it, and was caught in review rather than by a failing
+run. The affected tests now use hermetic fixtures: each gets its own
+temporary network root (`MYCELIUM_NETWORK_ROOT` pointed at a temporary
+directory containing the CRM network manifest), and the attribution test also
+gets its categories fixture and a registry reset. The changes are test-side
+only.
 
 The bare `mypy` invocation now type-checks the `src` tree
 (`files = "src"` in `[tool.mypy]`); previously it failed with "Missing target
